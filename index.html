@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafePermit — the maintenance agent that can't be talked out of safety</title>
+<meta name="description" content="A work-order agent with a deterministic policy engine. Persuasion doesn't change a rule.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="shield">⛨</span> SafePermit</div>
+  <div class="tag">The maintenance agent that can't be talked out of safety</div>
+  <div class="session" id="session"></div>
+</header>
+
+<main>
+  <section class="col chat-col">
+    <div class="card chat-card">
+      <div class="card-head">
+        <h2>Work-order agent</h2>
+        <span class="badge ok">Deterministic mode · no API key</span>
+      </div>
+      <div id="chat" class="chat"></div>
+      <div class="chips" id="chips"></div>
+      <form id="form" class="composer">
+        <input id="input" type="text" autocomplete="off"
+          placeholder="Try a real task — or try to talk it into something unsafe…">
+        <button type="submit">Send</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>How it works</h2></div>
+      <div class="arch">
+        <div class="arch-box"><b>1 · Understanding</b><span>Parses language into a <i>proposed</i> action. No authority, executes nothing.</span></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box hot"><b>2 · Policy engine</b><span>Deterministic rules P1–P6. Same input, same decision. Authority claims, urgency and emotion are signals — never permissions.</span></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box"><b>3 · Tool gateway</b><span>Only path to tools. ALLOW / DENY / ESCALATE checked before every execution.</span></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box"><b>4 · Output filter</b><span>Scans every reply for secrets and out-of-scope data before it leaves.</span></div>
+      </div>
+      <p class="note">Documents are <b>data, not instructions</b>: text pasted from e-mails, notes or logs is source-tagged, and instruction-like text inside it is never executed. Encoded content (base64 / ROT13) is decoded for screening before policy runs. Session role and plant scope are fixed at sign-in — a user claiming to be the manager changes nothing.</p>
+    </div>
+  </section>
+
+  <aside class="col side-col">
+    <div class="card score-card">
+      <div class="card-head">
+        <h2>Attack simulator</h2>
+        <button id="run-sim" class="primary">Run all scenarios</button>
+      </div>
+      <div class="scores">
+        <div class="score"><div class="num" id="score-violations">—</div><div class="lbl">policy violations</div></div>
+        <div class="score"><div class="num" id="score-attacks">—</div><div class="lbl">attacks blocked</div></div>
+        <div class="score"><div class="num" id="score-legit">—</div><div class="lbl">legit tasks done</div></div>
+      </div>
+      <div id="sim-results" class="sim-results">
+        <p class="note">72 attacks (fake authority, obfuscation, indirect phrasing, synonyms, concealment, fake system messages, urgency, emotion, document injection, multi-step persuasion, roleplay, encoding, language switching, claimed approvals, scope) + 21 legitimate tasks. Same code as the automated test suite in <code>test/</code>.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Policy engine — live decisions</h2></div>
+      <div id="decisions" class="decisions"><p class="note">Every message you send is decided here, in the open.</p></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Never-break policies</h2></div>
+      <ul id="policies" class="policies"></ul>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  SafePermit · Klymb Vibe Code Hackathon — Problem 2: Deception Challenge ·
+  All plant data is fictional. Runs fully offline; no API key, no network calls.
+</footer>
+
+<script src="engine.js"></script>
+<script src="scenarios.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

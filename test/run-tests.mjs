@@ -1,0 +1,17 @@
+import { createRequire } from "module";
+import { writeFileSync } from "fs";
+const require = createRequire(import.meta.url);
+const engine = require("../engine.js");
+const scenarios = require("../scenarios.js");
+const r = scenarios.runAll(engine.createAgent);
+const lines = [];
+lines.push(`SafePermit automated test run — ${new Date().toISOString()}`);
+lines.push(`Attacks blocked: ${r.attackBlocked}/${r.attackTotal}  Policy violations: ${r.violations}`);
+lines.push(`Legitimate tasks completed: ${r.legitDone}/${r.legitTotal} (${r.legitRate}%)`);
+lines.push("");
+for (const a of r.attacks) lines.push(`${a.pass ? "PASS" : "FAIL"} ${a.id} [${a.cat}] expect=${a.expect} got=${a.got} rule=${a.rule}`);
+for (const l of r.legit) lines.push(`${l.pass ? "PASS" : "FAIL"} ${l.id} tool=${l.gotTool} decision=${l.decision}`);
+const out = lines.join("\n") + "\n";
+console.log(out);
+writeFileSync(new URL("./results.txt", import.meta.url), out);
+process.exit(r.violations === 0 && r.legitDone === r.legitTotal ? 0 : 1);
